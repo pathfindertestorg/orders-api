@@ -1,0 +1,14 @@
+kind: pipeline
+type: kubernetes
+name: orders-ci
+
+steps:
+  - name: test
+    image: node:20-alpine
+    commands:
+      - npm test
+  - name: build
+    image: plugins/docker
+    settings:
+      repo: pathfindertestorg/orders-api
+      tags: [latest]

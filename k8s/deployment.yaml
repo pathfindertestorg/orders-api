@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: retail-orders-api-prod
+  labels: { app: orders, component: orders-api, tenant: retail }
+spec:
+  replicas: 2
+  selector: { matchLabels: { component: orders-api } }
+  template:
+    metadata: { labels: { app: orders, component: orders-api } }
+    spec:
+      containers:
+        - name: orders-api
+          image: orders-api:latest
+          ports: [{ containerPort: 8080 }]
